@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock TreeMap</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%229%22%20fill%3D%22%231f2d4d%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2214%22%20height%3D%2224%22%20rx%3D%222%22%20fill%3D%22%23d4483a%22/%3E%3Cpath%20d%3D%22M13%2013.2L17.5%2021H8.5Z%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2222%22%20y%3D%226%22%20width%3D%228%22%20height%3D%2211%22%20rx%3D%222%22%20fill%3D%22%234a7ab5%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2219%22%20width%3D%228%22%20height%3D%225%22%20rx%3D%221.5%22%20fill%3D%22%23d98a7e%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2226%22%20width%3D%228%22%20height%3D%224%22%20rx%3D%221.5%22%20fill%3D%22%238f8d86%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#live"><span class="mark"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#1f2d4d"/><rect x="6" y="6" width="14" height="24" rx="2" fill="#d4483a"/><path d="M13 13.2L17.5 21H8.5Z" fill="#fff"/><rect x="22" y="6" width="8" height="11" rx="2" fill="#4a7ab5"/><rect x="22" y="19" width="8" height="5" rx="1.5" fill="#d98a7e"/><rect x="22" y="26" width="8" height="4" rx="1.5" fill="#8f8d86"/></svg></span><span><b>Stock TreeMap</b></span></a>
+  <nav id="nav"></nav>
+</aside>
+<div class="main">
+  <header class="topbar">
+    <span id="crumb" class="crumb"></span>
+    <span id="marketNote" class="marketnote"></span>
+    <span class="chips"><span id="asofChip" class="chip"></span><button id="topWideBtn" class="chip" type="button" data-ko="고해상">Wide</button><button id="aboutBtn" class="chip" type="button" data-ko="소개">About</button><select id="langSelect" class="chip" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option></select></span>
+  </header>
+  <main>
+    <div class="head">
+      <span id="headNo" class="headno"></span>
+      <div><p id="eyebrow" class="eyebrow"></p><h1 id="title"></h1><p id="subtitle" class="quiet"></p></div>
+    </div>
+    <div id="stats" class="stats"></div>
+    <section class="card">
+      <div class="toolbar">
+        <div id="sectorSeg" class="seg wrap" role="group" aria-label="Sector"></div>
+        <div id="countrySeg" class="seg wrap" role="group" aria-label="Country"></div>
+        <div id="modeSeg" class="seg" role="group" aria-label="View"></div>
+        <button id="wideBtn" class="btn" type="button" data-ko="고해상">Wide</button>
+        <button id="rankBtn" class="btn even" type="button" data-ko="순위크기">By rank</button>
+        <button id="capBtn" class="btn even" type="button" data-ko="기본크기">By market cap</button>
+        <button id="evenBtn" class="btn even" type="button" data-ko="같은크기">Equal size</button>
+        <select id="signalSelect" aria-label="Signal"></select>
+        <div id="kindSeg" class="seg" role="group" aria-label="Type"></div>
+        <div id="periodSeg" class="seg" role="group" aria-label="Period"></div>
+        <div id="sizeSeg" class="seg" role="group" aria-label="Size"></div>
+        <select id="industrySelect" aria-label="Industry"></select>
+        <input id="search" type="search" placeholder="Search name or ticker" data-ko-placeholder="종목 이름·코드 검색" autocomplete="off">
+        <div id="legend" class="legend"></div>
+      </div>
+      <div id="priceLegend" class="pricelegend"></div>
+      <div id="notice" class="notice" hidden></div>
+      <div id="view"></div>
+    </section>
+  </main>
+</div>
+<div id="region" class="region" role="dialog" aria-labelledby="rTitle" hidden>
+  <div class="region-head"><div><h2 id="rTitle"></h2><p id="rSub" class="quiet small"></p></div><button id="rClose" class="btn" type="button" data-ko="닫기">Close</button></div>
+  <div id="rMap" class="rmap"></div>
+</div>
+<dialog id="about"><div class="drawer-head"><h2 id="aboutTitle">Stock TreeMap</h2><button id="aboutClose" class="btn" type="button" data-ko="닫기">Close</button></div><div id="aboutBody" class="aboutbody"></div></dialog>
+<dialog id="drawer">
+  <div class="drawer-head"><div><p id="dEyebrow" class="eyebrow"></p><h2 id="dTitle"></h2><p id="dAddr" class="quiet"></p></div><button id="dClose" class="btn" type="button" data-ko="닫기">Close</button></div>
+  <dl id="dInfo" class="info"></dl>
+  <div id="dHold" class="trades official"></div>
+  <div id="dKind" class="seg wrap" role="group" aria-label="Bar"></div>
+  <dl id="dChange" class="info"></dl>
+  <div id="dSpan" class="seg wrap" role="group" aria-label="Range"></div>
+  <p id="dNote" class="quiet small"></p>
+  <div id="dChart" class="dchart"></div>
+  <div id="dTrades" class="trades"></div>
+  <div id="dFee" class="trades fee"></div>
+</dialog>
+<div id="tabs"></div>
+<div id="wideBar">
+  <div id="wCountry" class="seg" role="group" aria-label="Country"></div>
+  <div id="wKind" class="seg" role="group" aria-label="Type"></div>
+  <div id="wSort" class="seg" role="group" aria-label="Order"></div>
+  <span id="wStats"></span>
+  <button id="wRankBtn" class="btn even" type="button" data-ko="순위크기">By rank</button>
+        <button id="wCapBtn" class="btn even" type="button" data-ko="기본크기">By market cap</button>
+        <button id="wEvenBtn" class="btn even" type="button" data-ko="같은크기">Equal size</button>
+</div>
+<div id="pop" class="pop" hidden></div>
+<script src="static.js"></script>
+<script src="i18n.js"></script>
+<script src="maps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
